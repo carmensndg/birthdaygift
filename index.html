@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>İyi Ki Doğdun!</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',sans-serif}
+body{background:linear-gradient(135deg,#120d14,#1f1422);color:#f3e5f5;line-height:1.7;min-height:100vh;display:flex;flex-direction:column}
+nav{background:#1c131f;box-shadow:0 4px 20px rgba(0,0,0,.4);position:sticky;top:0;z-index:10;display:flex;justify-content:center;gap:14px;padding:14px;border-bottom:1px solid #38223d}
+.nav-btn{background:none;border:none;font-size:1rem;font-weight:700;color:#d1a3b8;padding:9px 20px;border-radius:25px;cursor:pointer;transition:.25s}
+.nav-btn:hover{background:#38223d;color:#ff80ab;transform:scale(1.12)}
+.nav-btn.aktif{background:linear-gradient(135deg,#d81b60,#f06292);color:#fff}
+.hero{background:linear-gradient(135deg,#2a162e,#421c47);text-align:center;padding:40px 20px;border-radius:0 0 32px 32px;border-bottom:1px solid #522459}
+.hero h1{font-size:2.1rem;color:#ff80ab;margin-bottom:6px;transition:.3s;display:inline-block}
+.hero h1:hover{transform:scale(1.06)}
+.container{max-width:750px;width:100%;margin:24px auto;padding:0 16px;flex:1}
+.bolum{display:none;animation:ac .35s ease}.bolum.aktif{display:block}
+@keyframes ac{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.card{background:#1c131f;border-radius:18px;padding:25px;margin-bottom:20px;box-shadow:0 8px 25px rgba(0,0,0,.4);border:1px solid #38223d}
+.card h2{color:#ff80ab;margin-bottom:15px;border-bottom:2px solid #38223d;padding-bottom:8px}
+.dua{font-size:1.05rem;font-style:italic;background:#26192b;color:#f8bbd0;padding:20px;border-left:5px solid #f06292;border-radius:10px;transition:.3s}
+.dua:hover{transform:scale(1.015)}
+.siir{margin-bottom:16px;padding:16px;background:#26192b;border-radius:12px;border:1px solid #45274d;transition:.3s}
+.siir:last-child{margin-bottom:0}
+.siir:hover{transform:translateY(-3px) scale(1.015);box-shadow:0 6px 20px rgba(240,98,146,.18)}
+.siir h3{color:#f48fb1;margin-bottom:6px}
+.ok-btn{padding:10px 20px;background:linear-gradient(135deg,#d81b60,#f06292);color:#fff;border:none;border-radius:10px;font-weight:700;cursor:pointer;transition:.2s}
+.ok-btn:hover:not(:disabled){transform:scale(1.07)}
+.ok-btn:disabled{opacity:.35;cursor:not-allowed}
+.oyun-secim{display:flex;justify-content:center;gap:10px;margin-bottom:20px;flex-wrap:wrap}
+.oyun-tab{padding:8px 18px;border-radius:20px;border:2px solid #45274d;background:#26192b;color:#d1a3b8;font-weight:700;cursor:pointer;transition:.2s}
+.oyun-tab.aktif{border-color:#ff80ab;background:#38223d;color:#ff80ab}
+.alt-oyun{display:none;animation:ac .3s ease}.alt-oyun.aktif{display:block}
+
+/* HAFIZA KARTI DÖNME EFEKTİ */
+.kart-kutu{perspective:800px;height:72px;cursor:pointer}
+.kart-ic{position:relative;width:100%;height:100%;transition:transform .5s cubic-bezier(.4,2,.6,1);transform-style:preserve-3d}
+.kart-kutu.acik .kart-ic{transform:rotateY(180deg)}
+.kart-on,.kart-arka{position:absolute;inset:0;border-radius:12px;display:flex;align-items:center;justify-content:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:2px solid #45274d}
+.kart-on{background:linear-gradient(135deg,#26192b,#36203d);color:#ff80ab;font-size:1.3rem;font-weight:700}
+.kart-on:hover{border-color:#ff80ab}
+.kart-arka{background:#38223d;border-color:#ff80ab;font-size:1.9rem;transform:rotateY(180deg)}
+.kart-kutu.eslesti .kart-arka{border-color:#81c784;background:#1b3324}
+
+footer{text-align:center;padding:16px;color:#b3889c;font-size:.9rem}
+</style>
+</head>
+<body>
+<nav>
+<button class="nav-btn aktif" onclick="ac('anasayfa',this)">Ana Sayfa</button>
+<button class="nav-btn" onclick="ac('siirler',this)">Şiirler</button>
+<button class="nav-btn" onclick="ac('oyun',this)">Oyunlar</button>
+</nav>
+<header class="hero">
+<h1>İyi Ki Doğdun, İyi Ki Varsın! 🎂</h1>
+<p>18 oldun diye ailene kafa tutma! (uyarı)</p>
+</header>
+<main class="container">
+
+<section id="anasayfa" class="bolum aktif"><div class="card">
+<h2>✨ Senin İçin Bir Dua</h2>
+<p class="dua">"Allah'ım; yeni yaşında ömrüne bereket, gönlüne ferahlık, bedenine sıhhat ve afiyet ver. Kalbinden geçen her güzel duayı hayırlısıyla ömrüne nasip eyle. Karşına hep senin gibi kalbi temiz, vefalı ve merhametli insanlar çıkarsın; yüzündeki o güzel tebessümü ömrün boyunca hiç eksik etmesin. Adım attığın her yolda işlerini kolaylaştır, seni her türlü üzüntüden, kederden ve nazardan muhafaza eyle. Sevdiklerinle birlikte sağlıkla, huzurla ve mutlulukla geçireceğin nice güzel yaşların olsun. İki cihanda da aziz ve bahtiyar eylesin. Amin."</p>
+</div></section>
+
+<section id="siirler" class="bolum"><div class="card">
+<h2>🖋️ Senin İçin Satırlar</h2>
+<div class="siir"><h3>16/08/2024</h3><p>Konu "sen" olunca<br>Hayat güzelleşiyor bir anda<br>Ne bir dert ne bir tasa<br>Sadece mutluluk kalıyor bana<br><br>"Sen" en iyi manasın<br>Hayatım haline gelen<br>Bir söz kadar net<br>Ve iltifat kadar samimi</p></div>
+<div class="siir"><h3>12/04/2025</h3><p>Kırdığım kalbin, ağlattığım gözlerin<br>Özrümü kabul eder miydi? Bilmem...<br>Ne kırıkları iyileştirir sözlerim<br>Ne de zamanı geriye alır pişmanlığım<br><br>Bazen bir isyan olur yaşattıklarım,<br>Senden sakındığım ağır sözlerim.<br>Nasıl oldu da onlarla kırdım seni...<br>Özür dilesem, kabul eder miydin beni?</p></div>
+<div class="siir"><h3>29/09/2025</h3><p>Aşk bir kumsaati olsa,<br>Sensiz tek tanesi düşmezdi yere.<br>Ay ışığını her hissettiğimde<br>Karşımda sen olur, beklerdin sessizce.<br><br>Aşkım narin ve zarifti,<br>Paha biçilmez zaman kadar.<br>Kuğu gibi sadık sevgim<br>Saf ve temizdi, sonsuza dek senindi...</p></div>
+<div class="siir"><h3>04/10/2025</h3><p>Saklanmış gerçekler<br>Hep seni mi beklediler?<br>Kırılmış aynalar<br>Gerçeği mi gösterirler?<br>Sessiz gecelerde<br>Çığlıklar mı sustular?<br>Yoksa kalpler mi yandı içten içe...</p></div>
+<div class="siir"><h3>27/01/2026</h3><p>Saçına değen rüzgar olmak isterim,<br>Kokladığın en güzel çiçek<br>Gözlerindeki parıltının sebebi,<br>Belki de kalbinin sahibi,<br>Hepsinin yanında, senin olmak isterim mesela...</p></div>
+</div></section>
+
+<section id="oyun" class="bolum">
+  <div class="card" style="text-align:center">
+    <h2>🎮 Doğum Günü Oyun Alanı</h2>
+    <div class="oyun-secim">
+      <button class="oyun-tab aktif" onclick="oyunDegistir('kalp-oyunu', this)">💖 Kalpleri Yakala</button>
+      <button class="oyun-tab" onclick="oyunDegistir('hafiza-oyunu', this)">🃏 Hafıza Kartları</button>
+    </div>
+
+    <div id="kalp-oyunu" class="alt-oyun aktif">
+      <p style="color:#d1a3b8;margin-bottom:12px">4 şeritten akan kalpleri sepetle yakala! (20 Saniye)</p>
+      <div style="display:flex;justify-content:space-around;font-weight:700;color:#ff80ab;margin-bottom:10px">
+        <span>Skor: <b id="skor-txt">0</b></span>
+        <span>Süre: <b id="sure-txt">20</b>s</span>
+      </div>
+      <canvas id="oyunCanvas" width="320" height="380" style="background:linear-gradient(180deg,#241529,#2f1b36);border:2px solid #f06292;border-radius:14px;max-width:100%;touch-action:none;box-shadow:inset 0 0 25px rgba(255,128,171,0.12)"></canvas>
+      <div style="margin-top:14px">
+        <button id="baslaBtn" class="ok-btn" onclick="oyunBaslat()">🎮 Oyunu Başlat</button>
+      </div>
+    </div>
+
+    <div id="hafiza-oyunu" class="alt-oyun">
+      <p style="color:#d1a3b8;margin-bottom:10px">Aynı kartları eşleştir! Hamle: <b id="hamle" style="color:#ff80ab">0</b></p>
+      <div id="kart-alani" style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:340px;margin:15px auto"></div>
+      <p id="kart-mesaj" style="color:#81c784;font-weight:700;margin-top:12px"></p>
+      <button class="ok-btn" style="margin-top:10px" onclick="kartKur()">🔄 Yeniden Karıştır</button>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer>💖</footer>
+
+<script>
+function ac(id,btn){
+  document.querySelectorAll('.bolum,.nav-btn').forEach(e=>e.classList.remove('aktif'));
+  document.getElementById(id).classList.add('aktif');
+  btn.classList.add('aktif');
+}
+
+function oyunDegistir(id, btn){
+  document.querySelectorAll('.alt-oyun,.oyun-tab').forEach(e=>e.classList.remove('aktif'));
+  document.getElementById(id).classList.add('aktif');
+  btn.classList.add('aktif');
+}
+
+// --- 1. OYUN: 4 ŞERİTLİ KALP YAKALAMA ---
+const canvas = document.getElementById("oyunCanvas");
+const ctx = canvas.getContext("2d");
+const seritGenislik = canvas.width / 4;
+let aktifSerit = 1, skor = 0, sure = 20, aktif = false, objeler = new Array(), zamanlayici, animasyon, kareSayaci = 0;
+
+function seritSec(e) {
+  const rect = canvas.getBoundingClientRect();
+  const clientX = e.touches ? e.touches.item(0).clientX : e.clientX;
+  const x = (clientX - rect.left) * (canvas.width / rect.width);
+  aktifSerit = Math.min(3, Math.max(0, Math.floor(x / seritGenislik)));
+}
+canvas.addEventListener("mousemove", seritSec);
+canvas.addEventListener("touchmove", seritSec);
+canvas.addEventListener("touchstart", seritSec);
+
+function seritleriCiz() {
+  ctx.strokeStyle = "rgba(255, 128, 171, 0.22)";
+  ctx.lineWidth = 1.5;
+  ctx.setLineDash([6, 6]);
+  for (let i = 1; i < 4; i++) {
+    ctx.beginPath();
+    ctx.moveTo(i * seritGenislik, 0);
+    ctx.lineTo(i * seritGenislik, canvas.height);
+    ctx.stroke();
+  }
+  ctx.setLineDash([]);
+}
+
+function oyunBaslat() {
+  if (aktif) return;
+  skor = 0; sure = 20; objeler = new Array(); aktif = true; kareSayaci = 0;
+  document.getElementById("skor-txt").textContent = skor;
+  document.getElementById("sure-txt").textContent = sure;
+  document.getElementById("baslaBtn").disabled = true;
+
+  zamanlayici = setInterval(() => {
+    sure--;
+    document.getElementById("sure-txt").textContent = sure;
+    if (sure <= 0) oyunBitir();
+  }, 1000);
+
+  dongu();
+}
+
+function dongu() {
+  if (!aktif) return;
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  seritleriCiz();
+
+  kareSayaci++;
+  if (kareSayaci % 28 === 0) {
+    const tipler = ["💖", "🎂", "✨", "🌸"];
+    const rastgeleSerit = Math.floor(Math.random() * 4);
+    objeler.push({
+      serit: rastgeleSerit,
+      y: 10,
+      hiz: 3.2,
+      ikon: tipler.at(Math.floor(Math.random() * tipler.length))
+    });
+  }
+
+  ctx.fillStyle = "rgba(255, 128, 171, 0.14)";
+  ctx.fillRect(aktifSerit * seritGenislik, 0, seritGenislik, canvas.height);
+
+  ctx.fillStyle = "#ffffff";
+  ctx.globalAlpha = 1.0;
+
+  ctx.textAlign = "center";
+  ctx.font = "32px Segoe UI";
+  const sepetMerkezX = aktifSerit * seritGenislik + seritGenislik / 2;
+  ctx.fillText("🧺", sepetMerkezX, canvas.height - 14);
+
+  for (let i = objeler.length - 1; i >= 0; i--) {
+    let o = objeler.at(i);
+    o.y += o.hiz;
+    const merkezX = o.serit * seritGenislik + seritGenislik / 2;
+    ctx.font = "26px Segoe UI";
+    ctx.fillText(o.ikon, merkezX, o.y);
+
+    if (o.y > canvas.height - 42 && o.y < canvas.height - 5 && o.serit === aktifSerit) {
+      skor += 10;
+      document.getElementById("skor-txt").textContent = skor;
+      objeler.splice(i, 1);
+    } else if (o.y > canvas.height + 10) {
+      objeler.splice(i, 1);
+    }
+  }
+  animasyon = requestAnimationFrame(dongu);
+}
+
+function oyunBitir() {
+  aktif = false;
+  clearInterval(zamanlayici);
+  cancelAnimationFrame(animasyon);
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = "#ff80ab";
+  ctx.font = "bold 20px Segoe UI";
+  ctx.textAlign = "center";
+  ctx.fillText("Süre Doldu! 🎉", canvas.width / 2, 160);
+  ctx.fillStyle = "#f8bbd0";
+  ctx.font = "16px Segoe UI";
+  ctx.fillText(`Toplam ${skor} puan topladın!`, canvas.width / 2, 195);
+  ctx.fillText("İyi ki doğdun! 💖", canvas.width / 2, 225);
+  document.getElementById("baslaBtn").disabled = false;
+  document.getElementById("baslaBtn").textContent = "🔄 Tekrar Oyna";
+}
+
+// --- 2. OYUN: DÖNEN HAFIZA KARTLARI ---
+const ikonlar = ["🎂","💖","🌹","🎁","✨","🦋","🥂","👑"];
+let acikKartlar = new Array(), eslesen = 0, hamle = 0, kilit = false;
+
+function kartKur() {
+  const alan = document.getElementById("kart-alani");
+  alan.innerHTML = "";
+  document.getElementById("kart-mesaj").textContent = "";
+  acikKartlar = new Array(); 
+  eslesen = 0; 
+  hamle = 0; 
+  kilit = false;
+  document.getElementById("hamle").textContent = 0;
+
+  const deste = ikonlar.concat(ikonlar).sort(() => Math.random() - 0.5);
+  deste.forEach(ikon => {
+    const kart = document.createElement("div");
+    kart.className = "kart-kutu";
+    kart.dataset.ikon = ikon;
+    kart.innerHTML = `<div class="kart-ic"><div class="kart-on">?</div><div class="kart-arka">${ikon}</div></div>`;
+    kart.onclick = () => kartAc(kart);
+    alan.appendChild(kart);
+  });
+}
+
+function kartAc(kart) {
+  if (kilit || kart.classList.contains("acik")) return;
+  kart.classList.add("acik");
+  acikKartlar.push(kart);
+
+  if (acikKartlar.length === 2) {
+    hamle++;
+    document.getElementById("hamle").textContent = hamle;
+    kilit = true;
+    const k1 = acikKartlar.at(0);
+    const k2 = acikKartlar.at(1);
+
+    if (k1.dataset.ikon === k2.dataset.ikon) {
+      setTimeout(() => {
+        k1.classList.add("eslesti");
+        k2.classList.add("eslesti");
+      }, 250);
+      eslesen++;
+      acikKartlar = new Array();
+      kilit = false;
+      if (eslesen === ikonlar.length) {
+        document.getElementById("kart-mesaj").textContent = `🎉 Harika! ${hamle} hamlede tüm kalpleri birleştirdin! İyi ki doğdun!`;
+      }
+    } else {
+      setTimeout(() => {
+        k1.classList.remove("acik");
+        k2.classList.remove("acik");
+        acikKartlar = new Array();
+        kilit = false;
+      }, 800);
+    }
+  }
+}
+
+seritleriCiz();
+kartKur();
+</script>
+</body>
+</html>
